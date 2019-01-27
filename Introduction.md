@@ -1,3 +1,5 @@
+# Creating Simple Configurable Spark Applications in Scala
+
 ## Audience
 
 Developers starting up into the Apache Spark application development in Scala.
