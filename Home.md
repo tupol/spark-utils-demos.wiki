@@ -1,1 +1,27 @@
-Welcome to the spark-utils-demos wiki!
+### Motivation
+
+All of us can recall the first days of picking up a new technology and running the first “Hello World” or “Count words”
+applications that get us started with a new language or a platform.
+
+Up to a certain point, of exploring and creating demos or prototypes, everything it is nice, but when it comes to creating
+*production ready* configurable applications, we all have a hard time and actually start thinking about the operational
+use of our applications and how they will be deployed to a production system.
+This is the moment where a few lines of beautiful code tend to get cluttered by a lot of configuration, wiring
+and setup.
+
+When it comes to Apache Spark, it gets even more complicated, setting up the Spark context and setting up the input
+sources and outputs.
+It would be really nice to have a simple framework that keeps our Spark code clean and uncluttered.
+
+
+### Audience
+
+Developers starting up into the [Apache Spark](https://spark.apache.org/) application development
+in [Scala](https://www.scala-lang.org/).
+
+Some basic Scala knowledge are required, but nothing too advanced.
+
+Also, basic Apache Spark knowledge is crucial to make sense of this presentation.
+
+### What next?
+[`spark-utils`](spark-utils)
