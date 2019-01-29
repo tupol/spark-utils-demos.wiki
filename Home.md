@@ -22,3 +22,6 @@ in [Scala](https://www.scala-lang.org/).
 Some basic Scala knowledge are required, but nothing too advanced.
 
 Also, basic Apache Spark knowledge is crucial to make sense of this presentation.
+
+### What Next?
+[**`spark-utils`**](spark-utils)
