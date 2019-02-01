@@ -1,3 +1,5 @@
+## Creating Configurable Spark Applications in Scala
+
 ### Motivation
 
 All of us can recall the first days of picking up a new technology and running the first “*Hello World*” or “*Count words*”
