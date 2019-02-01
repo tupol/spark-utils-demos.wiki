@@ -1,4 +1,4 @@
-# Creating Configurable Spark Applications in Scala
+![Creating Configurable Spark Applications in Scala](SimpleSparkApps_git.png)
 
 ### Motivation
 
