@@ -1,9 +1,8 @@
-
 ### Preparations
 In order to build this project and run the demos one needs to have Scala, SBT and Git installed on the local machine.
 
 * Java 6 or higher
-* Scala 2.11,or 2.12
+* Scala 2.11 or 2.12
 * Apache Spark 2.3.X
 
 
@@ -27,7 +26,7 @@ One of the most basic examples when starting with Apache Spark tutorials is coun
 In this demo we will examine counting the records out of any defined input source.
 
 The source code for this demo is available in
-[RecordsCount01.scala](src/main/scala/org/tupol/sparkutils/demos/RecordsCount01.scala).
+[RecordsCount01.scala](https://github.com/tupol/spark-utils-demos/blob/master/src/main/scala/org/tupol/sparkutils/demos/RecordsCount01.scala).
 
 #### Defining the Application Context
 We need to define application context, which needs to contain the configuration or definition of the input source file.
@@ -53,7 +52,7 @@ In this case we are using the
 [`Configuration Framework`](https://github.com/tupol/scala-utils/blob/master/docs/configuration-framework.md) that
 gives us a DSL to extract and validate the given configuration.
 The following lines might look a little scary for the developers just starting with Scala, but it is not necessary
-to fully understand the internal to use this pattern:
+to fully understand the internals to use this pattern:
 
 ```scala
 object RecordsCount01Context extends Configurator[RecordsCount01Context] {
@@ -79,7 +78,7 @@ type of the class being extracted and the path inside the configuration to extra
   config.extract[FileSourceConfiguration]("input")
 ```
 
-So far, we decided on how out application context should look like and how we can build it from a configuration instance.
+So far, we decided on how our application context should look like and how we can build it from a configuration instance.
 
 #### Creating the Application
 In order to create our executable Spark application, we need to create an object that extends the `SparkApp` trait and
@@ -105,7 +104,7 @@ In the case of the context creation we can just refer to the previously defined 
 Notice that we are calling the `get()` function on our factory. Our `createContext()` function needs to return a context
 so we kind of have to. But not to worry, the execution will take care of the exception handling.
 
-The last and most important step, we need to define out **logic** by implementing hte `run()` function.
+The last and most important step, we need to define our **logic** by implementing the `run()` function.
 
 ```scala
   override def run(implicit spark: SparkSession, context: RecordsCount01Context): Unit =
@@ -113,7 +112,7 @@ The last and most important step, we need to define out **logic** by implementin
 }
 ```
 
-Out application is quite concise and clean, covering very few lines of code
+Our application is quite concise and clean, covering very few lines of code
 
 ```scala
 object RecordsCount01 extends SparkApp[RecordsCount01Context, Unit] {
@@ -161,7 +160,7 @@ spark-submit -v --master local \
 target/scala-2.11/spark-utils-demos-assembly.jar \
 RecordsCount01.input.path="README.md"
 ```
-We should see in the logs and exception like the following:
+We should see in the logs an exception like the following:
 ```
 ...
 2019-01-28 07:28:27 ERROR RecordsCount01:75 - RecordsCount01: Job failed.
@@ -186,7 +185,7 @@ The way to do it is pretty simple, using the `ensure()` function as in the examp
 ```
 
 The source code for this demo is available in
-[LinesCount01.scala](src/main/scala/org/tupol/sparkutils/demos/LinesCount01.scala).
+[LinesCount01.scala](https://github.com/tupol/spark-utils-demos/blob/master/src/main/scala/org/tupol/sparkutils/demos/LinesCount01.scala).
 
 #### Running the Demo
 Run the demo with the following command:
@@ -232,7 +231,7 @@ In the simple lines count demo we counted the lines of any given input text file
 Let's adjust the example so we only count lines containing a certain word which should be passed in as a parameter.
 
 The source code for this demo is available in
-[LinesCount02.scala](src/main/scala/org/tupol/sparkutils/demos/LinesCount02.scala).
+[LinesCount02.scala](https://github.com/tupol/spark-utils-demos/blob/master/src/main/scala/org/tupol/sparkutils/demos/LinesCount02.scala).
 
 #### Defining the Application Context
 We need to change the context configuration so that it will take an extra string parameter, let's call it `wordFilter`.
@@ -254,7 +253,7 @@ The context factory change is not big and it looks like the following:
 
 You might have noticed the funky operator `|@|`. This operator is part of the [Scalaz](https://github.com/scalaz/scalaz)
 DSL for constructing applicative expressions. It sounds more complicated that it is, so we can think of it as a way of
-composing or extracted configurations into the final case class.
+composing or extracting configurations into the final case class.
 We will use this pattern a lot in the following examples and demos:
 ```scala
   ...
@@ -272,7 +271,7 @@ The configuration framework provides extractors for most of the primitive types.
 for container types like `Option[T]`, `Either[L, R]`, `Seq[T]` and `Map[String, V]`.
 
 #### Creating the Application
-The logic for counting filtered lines it is not very difficult, so our `run()` function remains trivial:
+The logic for counting filtered lines is not very difficult, so our `run()` function remains trivial:
 ```scala
   override def run(implicit spark: SparkSession, context: LinesCount02Context): Unit = {
     import spark.implicits._
@@ -306,15 +305,15 @@ Just for the sake of making our filtered lines counting application a little mor
 `wordFilter` parameter is optional.
 
 The source code for this demo is available in
-[LinesCount03.scala](src/main/scala/org/tupol/sparkutils/demos/LinesCount03.scala).
+[LinesCount03.scala](https://github.com/tupol/spark-utils-demos/blob/master/src/main/scala/org/tupol/sparkutils/demos/LinesCount03.scala).
 
 #### Defining the Application Context
-The only changes to the application context are to change the type of `wordFilter` from `String` to `Option[String]`.
+The only change to the application context is to change the type of `wordFilter` from `String` to `Option[String]`.
 The same change needs to be done in the application context factory as well, using
 `config.extract[Option[String]]("wordFilter")` instead of `config.extract[String]("wordFilter")`.
 
 #### Creating the Application
-The logic for counting filtered lines it is not very difficult,so our `run()` function remains trivial:
+The logic for counting filtered lines is not very difficult, so our `run()` function remains trivial:
 ```scala
   override def run(implicit spark: SparkSession, context: LinesCount03Context): Unit = {
     import spark.implicits._
@@ -331,7 +330,7 @@ The logic for counting filtered lines it is not very difficult,so our `run()` fu
 ```
 
 #### Running the Demo
-Run the demo with the defined filter the following command:
+Run the demo with the defined filter using the following command:
 ```
 spark-submit -v \
 --master local --deploy-mode client \
@@ -347,7 +346,7 @@ To check the results, one needs to read the console output to find a line like
 There are ... lines in the ... file containing the word ....
 ```
 
-Run the demo without the defined filter the following command:
+Run the demo without the defined filter using the following command:
 ```
 spark-submit -v \
 --master local --deploy-mode client \
@@ -371,7 +370,7 @@ Let's expand on our filtered lines counting application by writing the filtered 
 just printing the count. This is much more useful in real-life applications.
 
 The source code for this demo is available in
-[LinesFilter01.scala](src/main/scala/org/tupol/sparkutils/demos/LinesFilter01.scala).
+[LinesFilter01.scala](https://github.com/tupol/spark-utils-demos/blob/master/src/main/scala/org/tupol/sparkutils/demos/LinesFilter01.scala).
 
 #### Defining the Application Context
 As we have done already a couple of times, we need to define our new application context, which needs to include as well
@@ -387,7 +386,7 @@ All the necessary details about the configuration options and usage are availabl
 [here](https://github.com/tupol/spark-utils/blob/master/docs/file-data-sink.md).
 In addition to the `FileSinkConfiguration`, there is also a `JdbcSinkConfiguration`.
 
-The application context factory needs to be adjusted as well, but the change is again trivial:
+The application context factory needs to be adjusted as well, but the change remains trivial:
 ```scala
 ...
     config.extract[FileSinkConfiguration]("output")
@@ -411,10 +410,10 @@ The logic for saving the filtered lines to the output file stubbornly remains ve
 ```
 
 The `filteredRecords.sink()` function is provided by the [`DataSink`](https://github.com/tupol/spark-utils/blob/master/docs/data-sink.md)
-framework and together with the corresponding configurations it can make reading input files really easy.
+framework and together with the corresponding configurations can make reading input files really easy.
 
 #### Running the Demo
-Run the demo with the defined filter the following command:
+Run the demo with the defined filter using the following command:
 ```
 spark-submit -v \
 --master local --deploy-mode client \
@@ -436,11 +435,11 @@ So far, we have seen how we can filter the lines by a single word. What if we wa
 should be used as a filter?
 
 The source code for this demo is available in
-[LinesFilter02.scala](src/main/scala/org/tupol/sparkutils/demos/LinesFilter02.scala).
+[LinesFilter02.scala](https://github.com/tupol/spark-utils-demos/blob/master/src/main/scala/org/tupol/sparkutils/demos/LinesFilter02.scala).
 
 #### Defining the Application Context
-First, we need to change out `wordFilter` parameter to something more suitable, let's call it `wordsFilter` and give it
-the type
+First, we need to change our `wordFilter` parameter to something more suitable, let's call it `wordsFilter` and give it
+the type `Seq[String]`.
 ```scala
 case class LinesFilter02Context(input: FileSourceConfiguration, output: FileSinkConfiguration, wordsFilter: Set[String])
 ```
@@ -466,16 +465,16 @@ Obviously the logic in this case will be much more complex... no, it won't :)
 
 #### Running the Demo
 At this point we have reached the limit of passing parameters to the application as simple arguments.
-Passing in a structure, like a list or a map requires a different approach.
-We are dealing with this by creating a separate application configuration file, `application.conf` that support Json
+Passing in a structure, like a list or a map, requires a different approach.
+We are dealing with this by creating a separate application configuration file, `application.conf`, that supports Json
 and Hocon format so we can express easily structured data types.
 The name of the configuration file is mandatory to be `application.conf`.
-In our case the [`application.conf`](src/main/resources/LinesFilter02/application.conf) looks as following:
+In our case the [`application.conf`](https://github.com/tupol/spark-utils-demos/blob/master/src/main/resources/LinesFilter02/application.conf) looks as following:
 ```json
 LinesFilter02.wordsFilter: ["Spark", "DataSource", "DataSink", "framework"]
 ```
 
-Run the demo with the defined filter the following command:
+Run the demo with the defined filter using the following command:
 ```
 spark-submit -v \
 --master local --deploy-mode client \
@@ -497,11 +496,11 @@ Now we have almost all the ingredients provided by `spark-utils`, or at least a 
 There are a few more interesting options for configuration of data source and data sink,
 which we will cover with this demo.
 
-Out simple app will take a structured file containing personal data and make a transformation of height from
+Our simple app will take a structured file containing personal data and make a transformation of height from
 centimeters to inches.
 
 The source code for this demo is available in
-[MySparkApp.scala](src/main/scala/org/tupol/sparkutils/demos/MySparkApp.scala).
+[MySparkApp.scala](https://github.com/tupol/spark-utils-demos/blob/master/src/main/scala/org/tupol/sparkutils/demos/MySparkApp.scala).
 
 #### Running the Demo Using Just Application Parameters
 ```
@@ -518,7 +517,7 @@ MySparkApp.output.mode="overwrite" \
 MySparkApp.output.path="tmp/MySpakApp.json"
 ```
 
-#### Running the Demo Using Just Application Parameters and External Schema
+#### Running the Demo Using Application Parameters and External Schema
 ```
 spark-submit -v \
 --master local --deploy-mode client \
@@ -560,7 +559,3 @@ spark-submit -v \
 --files src/main/resources/MySparkApp03/application.conf \
 target/scala-2.11/spark-utils-demos-assembly.jar
 ```
-
-### What next?
-
-[**References**](references)

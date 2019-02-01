@@ -1,14 +1,15 @@
+## spark-utils
 
 [`spark-utils`](https://github.com/tupol/spark-utils) is a simple framework, developed
 across a few years of writing Spark applications that so far helped me starting up new projects and creating
 applications fast and relatively easy.
 
-The main ideas behind building a new Spark application are [*logic*](#logic), [*configuration*](#configuration) and 
+The main ideas behind building a new Spark application are [*logic*](#logic), [*configuration*](#configuration) and
 [*execution*](#execution).
 
 
 ### Logic
-Any Spark application, or as a matter of fact, any application, needs to **do something**, otherwise it is not very useful.
+Any Spark application, or as a matter of fact any application, needs to **do something**, otherwise it is not very useful.
 The **something** can be as simple as counting words and as complex as needed.
 
 The logic is implemented through the `SparkRunnable` trait, which is comes down to implementing a single function, `run()`.
@@ -81,9 +82,9 @@ The more challenging part is defining the actual application configuration.
 Currently, the `SparkApp` requires the implementation of the `createContext()` function, that creates an application
 context instance out of a given Typesafe Config instance.
 
-Why use the [Typesafe Context](https://github.com/typesafehub/config) framework?
+Why use the [Typesafe Configuration](https://github.com/typesafehub/config) framework?
 This framework provides a much more flexible way of dealing with application configuration, which goes beyond the
-popular Java properties way, by adding both Jason and Hocon support.
+popular Java properties way, by adding both Json and Hocon support.
 Other choices might be considered in the future, like Yaml. For now, being able to express a variety of types
 in the configuration, including sequences and maps, also in a structured way, it is more than powerful enough to
 reach or configuration goal. The principle of *least power* comes to mind.
@@ -123,7 +124,8 @@ An in-depth description of the configuration framework used is available in the
 In order to get the Spark application going we need to create the Spark context or session.
 
 The `spark-utils` framework is providing the **execution** support out of the box.
-It helps with creating the application configuration and focuses the effort on creating the actual logic.
+It helps with creating the application configuration and focuses the actual development effort on creating the
+application logic.
 The framework provides configuration tools for inputs and outputs, leaving for the developer to create the other
 configuration parameters and assemble them into a case class.
 
@@ -137,6 +139,7 @@ application. The following steps will be performed:
 5. Return the result and exit
 
 The external configuration is passed to the `main()` function in the following ways, in the order specified below:
+
 1. Application parameters; they are passed in a properties style, separated by whitespaces, like
     `app.name.param1=param1value app.name.param2=param2value`.
 2. Configuration file; passed as an argument to `spark-submit --files=..../application.conf`
@@ -147,7 +150,7 @@ The order is important because a parameter defined in the application parameters
     from the `reference.conf`.
 
 ### Failure\[T\] is Always an Option\[T\]
-Almost all the functions exposed by this API van fail so write the code accordingly.
+Almost all the functions exposed by the `spark-utils` API can fail so write the code accordingly.
 In the past all of these functions used to return a `Try[T]` but the API looks much cleaner this way and gives more power
 and more responsibility to the developer.
 
