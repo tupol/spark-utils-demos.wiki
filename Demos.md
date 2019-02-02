@@ -30,7 +30,7 @@ The source code for this demo is available in
 
 #### Defining the Application Context
 We need to define application context, which needs to contain the configuration or definition of the input source file.
-We can achieve this by using the [`DataSource`](https://github.com/tupol/spark-utils/blob/master/docs/data-source.md)
+We can achieve this by using the [`DataSource`](https://github.com/tupol/spark-utils/blob/3.x/docs/data-source.md)
 framework.
 
 ```scala
@@ -42,7 +42,7 @@ The `FileSourceConfiguration` contains all the various options of configuring a 
 It supports all the formats currently supported by Spark out of the box, like `text`, `csv`, `json`, `parquet` and `orc`.
 Additional formats like `avro` and `xml` are also supported.
 All the necessary details about the configuration options and usage are available
-[here](https://github.com/tupol/spark-utils/blob/master/docs/file-data-source.md).
+[here](https://github.com/tupol/spark-utils/blob/3.x/docs/file-data-source.md).
 
 So far so good, but this is not enough, since we have to define the `SparkApp.createContext()` function, so we need
 to be able to take a Typesafe `Config` instance and create our `RecordsCount01Context` application context.
@@ -383,7 +383,7 @@ The `FileSinkConfiguration` contains all the various options of configuring a Sp
 It supports all the formats currently supported by Spark out of the box, like `text`, `csv`, `json`, `parquet` and `orc`.
 Additional formats like `avro` and `xml` are also supported.
 All the necessary details about the configuration options and usage are available
-[here](https://github.com/tupol/spark-utils/blob/master/docs/file-data-sink.md).
+[here](https://github.com/tupol/spark-utils/blob/3.x/docs/file-data-sink.md).
 In addition to the `FileSinkConfiguration`, there is also a `JdbcSinkConfiguration`.
 
 The application context factory needs to be adjusted as well, but the change remains trivial:
@@ -409,7 +409,7 @@ The logic for saving the filtered lines to the output file stubbornly remains ve
   }
 ```
 
-The `filteredRecords.sink()` function is provided by the [`DataSink`](https://github.com/tupol/spark-utils/blob/master/docs/data-sink.md)
+The `filteredRecords.sink()` function is provided by the [`DataSink`](https://github.com/tupol/spark-utils/blob/3.x/docs/data-sink.md)
 framework and together with the corresponding configurations can make reading input files really easy.
 
 #### Running the Demo

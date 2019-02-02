@@ -40,8 +40,8 @@ At this point there are two reasonable questions:
 
 ***1) Where is the Spark session coming from?***
 
-Normally the developer does not implement the [`SparkRunnable`](https://github.com/tupol/spark-utils/blob/master/docs/spark-runnable.md)
-trait directly, but implements it through the [`SparkApp`](https://github.com/tupol/spark-utils/blob/master/docs/spark-app.md)
+Normally the developer does not implement the [`SparkRunnable`](https://github.com/tupol/spark-utils/blob/3.x/docs/spark-runnable.md)
+trait directly, but implements it through the [`SparkApp`](https://github.com/tupol/spark-utils/blob/3.x/docs/spark-app.md)
 trait, which, in turn, extends `SparkRunnable`.
 
 In a few strokes, the `SparkApp` looks like the following:
@@ -65,7 +65,7 @@ About the `createContext()` and `appName()` functions we will find out more in t
 
 ***3) What is the `spark.source()` function and where is it coming from?***
 
-The `spark.source()` function is provided by the [`DataSource`](https://github.com/tupol/spark-utils/blob/master/docs/data-source.md)
+The `spark.source()` function is provided by the [`DataSource`](https://github.com/tupol/spark-utils/blob/3.x/docs/data-source.md)
 framework and together with the corresponding configurations it can make reading input files really easy.
 
 
