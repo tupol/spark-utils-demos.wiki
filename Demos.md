@@ -5,7 +5,6 @@ In order to build this project and run the demos one needs to have Scala, SBT an
 * Scala 2.11 or 2.12
 * Apache Spark 2.3.X
 
-
 The project can be cloned from [here](https://github.com/tupol/spark-utils-demos).
 
 ```bash
@@ -533,7 +532,7 @@ MySparkApp.output.mode="overwrite" \
 MySparkApp.output.path="tmp/MySpakApp.json"
 ```
 
-#### Running the Demo Using `application.conf`
+#### Running the Demo Using [`application.conf`](https://github.com/tupol/spark-utils-demos/blob/master/src/main/resources/MySparkApp01/application.conf)
 ```
 spark-submit -v \
 --master local --deploy-mode client \
@@ -542,7 +541,7 @@ spark-submit -v \
 target/scala-2.11/spark-utils-demos-assembly.jar
 ```
 
-#### Running the Demo Using `application.conf` with Internal Schema
+#### Running the Demo Using [`application.conf`](https://github.com/tupol/spark-utils-demos/blob/master/src/main/resources/MySparkApp02/application.conf) with Internal Schema
 ```
 spark-submit -v \
 --master local --deploy-mode client \
@@ -551,7 +550,7 @@ spark-submit -v \
 target/scala-2.11/spark-utils-demos-assembly.jar
 ```
 
-#### Running the Demo Using `application.conf` with External Schema
+#### Running the Demo Using [`application.conf`](https://github.com/tupol/spark-utils-demos/blob/master/src/main/resources/MySparkApp03/application.conf) with External Schema
 ```
 spark-submit -v \
 --master local --deploy-mode client \
@@ -559,3 +558,7 @@ spark-submit -v \
 --files src/main/resources/MySparkApp03/application.conf \
 target/scala-2.11/spark-utils-demos-assembly.jar
 ```
+
+### What Next?
+- [Starting the First Application Project](starting-the-first-application-project)
+- [References and Links](references-and-links)

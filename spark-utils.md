@@ -1,4 +1,3 @@
-## spark-utils
 
 [`spark-utils`](https://github.com/tupol/spark-utils) is a simple framework, developed
 across a few years of writing Spark applications that so far helped me starting up new projects and creating
@@ -154,5 +153,15 @@ Almost all the functions exposed by the `spark-utils` API can fail so write the 
 In the past all of these functions used to return a `Try[T]` but the API looks much cleaner this way and gives more power
 and more responsibility to the developer.
 
+### First Application
+Starting up the first time there are many things to consider besides understanding the technology itself.
+An sbt g8 template is available in the [`spark-apps.seed.g8`](https://github.com/tupol/spark-apps.seed.g8) project.
+Using this template one can setup a project as simple as running
+```
+g8 tupol/spark-apps.seed.g8
+```
+
 ### What Next?
-[**Demos**](demos)
+- [Demos](demos)
+- [Starting the First Application Project](starting-the-first-application-project)
+- [References and Links](references-and-links)

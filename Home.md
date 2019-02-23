@@ -25,4 +25,9 @@ Some basic Scala and Apache Spark knowledge is crucial to make sense of this pre
 This article is not meant as a Scala or an Apache Spark tutorial.
 
 ### What Next?
-[**`spark-utils`**](spark-utils)
+- [**`spark-utils`**](spark-utils)
+- [Demos](demos)
+- [Starting the First Application Project](starting-the-first-application-project)
+- [References and Links](references-and-links)
+
+

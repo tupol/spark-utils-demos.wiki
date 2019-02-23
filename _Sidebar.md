@@ -5,6 +5,7 @@
   - [Logic](spark-utils#logic)
   - [Configuration](spark-utils#configuration)
   - [Execution](spark-utils#execution)
+  - [Failure[T] is Always an Option[T]](spark-utils#failuret-is-always-an-optiont)
 - [Demos](demos)
   - [Preparations](demos#preparations)
   - [Simple Record Counting](demos#simple-record-counting)
@@ -14,4 +15,5 @@
   - [Writing Filtered Lines](demos#writing-filtered-lines)
   - [Writing Filtered Lines by a Sequence of Words](demos#writing-filtered-lines-by-a-sequence-of-words)
   - [MySparkApp More Tips and Tricks](demos#mysparkapp-more-tips-and-tricks)
+- [Starting the First Application Project](starting-the-first-application-project)
 - [References and Links](references-and-links)
